@@ -187,3 +187,86 @@ services:
     ports:
       - "3000:3000"
 ```
+
+```console
+$ ls
+gitbucket
+$ mkdir gitea
+$ cd gitea
+$ vi docker-compose.yml
+$ docker-compose up -d
+[+] Running 8/8
+ ✔ server Pulled                                                           6.3s
+   ✔ 619be1103602 Already exists                                           0.0s
+   ✔ 29b211844169 Pull complete                                            2.0s
+   ✔ 5f20a1c0654c Pull complete                                            0.8s
+   ✔ 4e2291e65115 Pull complete                                            0.6s
+   ✔ 78e19500b2dd Pull complete                                            2.6s
+   ✔ db253fbe17a2 Pull complete                                            1.6s
+   ✔ bbabe7fe1121 Pull complete                                            2.2s
+[+] Running 2/2
+ ✔ Network gitea_gitea  Created                                            0.1s
+ ✔ Container gitea      Started                                            0.3s
+```
+
+## Set up the gitea
+
+Set up the gitea through http://localhost:3000/.
+
+## Migrate test repo from gitbucket to gitea
+
+Migrate test repo from http://host.docker.internal:8080/root/test to gitea.  Need to use extra host since localhost is localhost in gitea network.  This only copies 25 issues and pull requests.
+
+![image](https://github.com/jam7/gitea/assets/13596993/1c14ba08-fbf0-4709-8d17-3ca7f90095d2)
+
+## Install patched gitea.
+
+Use docker image with following docker-compose.yml.  Please use your own test docker image if you want to test yours.
+
+```yaml
+networks:
+  gitea2:
+    external: false
+
+services:
+  server:
+    image: jam7/gitea:1.21.10-10
+    container_name: gitea2
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__migrations__ALLOW_LOCALNETWORKS=true
+    restart: always
+    networks:
+      - gitea2
+    volumes:
+      - ./data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "3010:3000"
+```
+
+```console
+$ ls
+gitbucket  gitea
+$ mkdir gitea2
+$ cd gitea2
+$ vi docker-compose.yml
+$ docker-compose up -d
+[+] Running 2/2
+ ✔ Network gitea-10_gitea2  Created                                        0.0s
+ ✔ Container gitea2         Started                                        0.0s
+```
+
+## Set up the gitea
+
+Set up the gitea through http://localhost:3010/.
+
+## Migrate test repo from gitbucket to gitea
+
+Migrate test repo from http://host.docker.internal:8080/root/test to gitea.  Need to use extra host since localhost is localhost in gitea network.  This only copies all issues and pull requests.
+
+![image](https://github.com/jam7/gitea/assets/13596993/c83d0cef-5193-4582-b317-7be5c4e40f2f)
