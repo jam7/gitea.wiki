@@ -160,7 +160,7 @@ $ curl -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-1
 120
 ```
 
-## Test1
+## Test 1
 
 ### Install and run gitea 1.21.10
 
