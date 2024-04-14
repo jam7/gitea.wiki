@@ -2,7 +2,9 @@
 
 This page describes how to reproduce https://github.com/go-gitea/gitea/pull/30392 for future use.
 
-## Install and run gitbucket
+## Preparation
+
+### Install and run gitbucket
 
 Use docker image with following docker-compose.yml.
 
@@ -40,7 +42,7 @@ $ docker-compose up -d
  ✔ Container gitbucket          Started                                    0.1s
 ```
 
-## Create test repository
+### Create test repository
 
 Create test repository from web browser through http://localhost:8080/.  The default account and password without data base is root and root, respectively.
 
@@ -51,7 +53,7 @@ $ curl -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-1
 {"name":"test","full_name":"root/test","description":"","watchers":0,"forks":0,"private":false,"default_branch":"master","owner":{"login":"root","email":"root@localhost","type":"User","site_admin":true,"created_at":"2024-04-14T06:41:54Z","id":0,"url":"http://localhost:8080/api/v3/users/root","html_url":"http://localhost:8080/root","avatar_url":"http://localhost:8080/root/_avatar"},"has_issues":true,"id":0,"forks_count":0,"watchers_count":0,"url":"http://localhost:8080/api/v3/repos/root/test","clone_url":"http://localhost:8080/git/root/test.git","html_url":"http://localhost:8080/root/test"}
 ```
 
-## Push empty code
+### Push empty code
 
 ```console
 $ mkdir test
@@ -74,7 +76,7 @@ To http://localhost:8080/git/root/test.git
 Branch 'master' set up to track remote branch 'master' from 'origin'.
 ```
 
-## Create several issues
+### Create several issues
 
 Create 60 issues.
 
@@ -116,7 +118,7 @@ $ curl -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-1
 42
 ```
 
-## Create several pull requests
+### Create several pull requests
 
 Create 60 PRs.
 
@@ -158,7 +160,9 @@ $ curl -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-1
 120
 ```
 
-## Install and run gitea
+## Test1
+
+### Install and run gitea 1.21.10
 
 Use docker image with following docker-compose.yml.
 
@@ -209,17 +213,19 @@ $ docker-compose up -d
  ✔ Container gitea      Started                                            0.3s
 ```
 
-## Set up the gitea
+### Set up the gitea
 
 Set up the gitea through http://localhost:3000/.
 
-## Migrate test repo from gitbucket to gitea
+### Migrate test repo from gitbucket to gitea
 
 Migrate test repo from http://host.docker.internal:8080/root/test to gitea.  Need to use a host name in extra hosts.  This only copies 25 issues and pull requests because of an incompatibility between gitbucket and gitea I mentioned in https://github.com/go-gitea/gitea/issues/30316.
 
 ![image](https://github.com/jam7/gitea/assets/13596993/88492640-ec8e-4da4-b1cc-8e260ac82ff2)
 
-## Install patched gitea.
+## Test 2
+
+### Install patched gitea.
 
 Use docker image with following docker-compose.yml.  Please use your own test docker image if you want to test yours.
 
@@ -261,11 +267,11 @@ $ docker-compose up -d
  ✔ Container gitea2         Started                                        0.0s
 ```
 
-## Set up the gitea
+### Set up the gitea
 
 Set up the gitea through http://localhost:3010/.
 
-## Migrate test repo from gitbucket to gitea
+### Migrate test repo from gitbucket to gitea
 
 Migrate test repo from http://host.docker.internal:8080/root/test to gitea.  Need to use a host name in extra hosts.  This copies all issues and pull requests.
 
