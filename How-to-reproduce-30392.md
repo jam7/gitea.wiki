@@ -215,7 +215,7 @@ Set up the gitea through http://localhost:3000/.
 
 ## Migrate test repo from gitbucket to gitea
 
-Migrate test repo from http://host.docker.internal:8080/root/test to gitea.  Need to use a host name in extra hosts.  This only copies 25 issues and pull requests because of a bug I mentioned.
+Migrate test repo from http://host.docker.internal:8080/root/test to gitea.  Need to use a host name in extra hosts.  This only copies 25 issues and pull requests because of an incompatibility between gitbucket and gitea I mentioned in https://github.com/go-gitea/gitea/issues/30316.
 
 ![image](https://github.com/jam7/gitea/assets/13596993/88492640-ec8e-4da4-b1cc-8e260ac82ff2)
 
@@ -270,3 +270,7 @@ Set up the gitea through http://localhost:3010/.
 Migrate test repo from http://host.docker.internal:8080/root/test to gitea.  Need to use a host name in extra hosts.  This copies all issues and pull requests.
 
 ![image](https://github.com/jam7/gitea/assets/13596993/c83d0cef-5193-4582-b317-7be5c4e40f2f)
+
+## Status
+
+A patch I posted is merged.  So, it will be fixed in next gitea release.  Thank you for the efforts developing gitea!
