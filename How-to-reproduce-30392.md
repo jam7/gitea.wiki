@@ -217,7 +217,7 @@ Set up the gitea through http://localhost:3000/.
 
 Migrate test repo from http://host.docker.internal:8080/root/test to gitea.  Need to use extra host since localhost is localhost in gitea network.  This only copies 25 issues and pull requests.
 
-![image](https://github.com/jam7/gitea/assets/13596993/1c14ba08-fbf0-4709-8d17-3ca7f90095d2)
+![image](https://github.com/jam7/gitea/assets/13596993/88492640-ec8e-4da4-b1cc-8e260ac82ff2)
 
 ## Install patched gitea.
 
