@@ -159,3 +159,29 @@ $ curl -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-1
 ```
 
 ## Install and run gitea
+
+Use docker image with following docker-compose.yml.
+
+```yaml
+networks:
+  gitea:
+    external: false
+
+services:
+  server:
+    image: gitea/gitea:1.21.10
+    container_name: gitea
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__migrations__ALLOW_LOCALNETWORKS=true
+    restart: always
+    networks:
+      - gitea
+    volumes:
+      - ./data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "3000:3000"
+```
